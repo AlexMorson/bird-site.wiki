@@ -103,5 +103,5 @@ sudo certbot certonly --nginx
 
 ### Systemd
 ```
-sudo sytemctl enable --now nginx.service bird-site.service bird-leaderboards.timer
+sudo systemctl enable --now nginx.service bird-site.service bird-leaderboards.timer
 ```
