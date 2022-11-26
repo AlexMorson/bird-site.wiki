@@ -11,7 +11,7 @@ server {
 }
 
 server {
-    listen 443 ssl;
+    listen 443 ssl http2;
     ssl_certificate /etc/letsencrypt/live/alexmorson.com/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/alexmorson.com/privkey.pem; # managed by Certbot
 
@@ -85,6 +85,12 @@ git clone https://github.com/AlexMorson/bird-site.git /srv/bird.alexmorson.com/
 sudo apt install npm
 npm install less -g
 lessc bird/static/style.less bird/static/style.css
+```
+
+### Images
+```
+cd bird
+./optimise-images.sh
 ```
 
 ### Python Virtual Environment
