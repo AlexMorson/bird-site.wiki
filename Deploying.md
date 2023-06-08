@@ -50,7 +50,7 @@ WantedBy=multi-user.target
 Description=Regularly update the leaderboards database
 
 [Timer]
-OnCalendar=*:0/15
+OnCalendar=*:0/10
 
 [Install]
 WantedBy=multi-user.target
@@ -70,7 +70,7 @@ Restart=on-failure
 RestartSec=10
 WorkingDirectory=/srv/bird.alexmorson.com/
 Environment=PRIVATE_KEY=<private key>
-ExecStart=/srv/bird.alexmorson.com/venv/bin/python -m bird.leaderboards --update
+ExecStart=/srv/bird.alexmorson.com/venv/bin/python -m bird.leaderboards update
 ```
 
 # Setup
@@ -99,7 +99,7 @@ cd /srv/bird.alexmorson.com/
 python3.9 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
-python -m bird.leaderboards --init
+python -m bird.leaderboards init
 ```
 
 ### Certbot
