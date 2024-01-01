@@ -78,6 +78,7 @@ ExecStart=/srv/bird.alexmorson.com/venv/bin/python -m bird.leaderboards update
 ### Files
 ```
 git clone https://github.com/AlexMorson/bird-site.git /srv/bird.alexmorson.com/
+cd /srv/bird.alexmorson.com/
 ```
 
 ### CSS
@@ -89,16 +90,14 @@ lessc bird/static/style.less bird/static/style.css
 
 ### Images
 ```
-cd bird
-./optimise-images.sh
+./bird/optimise-backgrounds.sh
 ```
 
 ### Python Virtual Environment
 ```
-cd /srv/bird.alexmorson.com/
-python3.9 -m venv venv
+python3 -m venv venv
 source venv/bin/activate
-pip install -r requirements.txt
+poetry install --no-root
 python -m bird.leaderboards init
 ```
 
