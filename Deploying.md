@@ -95,11 +95,9 @@ lessc bird/static/style.less bird/static/style.css
 
 ### Python Virtual Environment
 ```
-sudo apt install pipx
-pipx install poetry
 python3 -m venv venv
 source venv/bin/activate
-pipx poetry install --no-root
+poetry install --no-root
 python -m bird.leaderboards init
 ```
 
