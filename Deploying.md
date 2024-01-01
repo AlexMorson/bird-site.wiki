@@ -110,3 +110,10 @@ sudo certbot certonly --nginx
 ```
 sudo systemctl enable --now nginx.service bird-site.service bird-leaderboards.timer
 ```
+
+# Backup
+
+### Export DB
+```
+sqlite3 leaderboards.sqlite .dump | xz > "leaderboards_$(date +%F).sql.xz"
+```
