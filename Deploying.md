@@ -1,25 +1,17 @@
 # Config
 
-## NGINX
+## Caddy
 
-### /etc/nginx/conf.d/bird.alexmorson.com.conf
+### /etc/caddy/Caddyfile
 ```
-server {
-    listen 80;
-    server_name bird.alexmorson.com;
-    return 301 https://$host$request_uri;
-}
-
-server {
-    listen 443 ssl http2;
-    ssl_certificate /etc/letsencrypt/live/alexmorson.com/fullchain.pem; # managed by Certbot
-    ssl_certificate_key /etc/letsencrypt/live/alexmorson.com/privkey.pem; # managed by Certbot
-
-    server_name bird.alexmorson.com;
-
-    location / {
-        proxy_pass http://unix:/srv/bird.alexmorson.com/bird.sock;
-    }
+bird.alexmorson.com {
+	respond /robots.txt <<ROBOTS
+		User-agent: *
+		Disallow: /player/
+		Disallow: /level/
+		Crawl-Delay: 30
+		ROBOTS 200
+	reverse_proxy unix//srv/bird.alexmorson.com/bird.sock
 }
 ```
 
@@ -101,14 +93,9 @@ poetry install --no-root
 python -m bird.leaderboards init
 ```
 
-### Certbot
-```
-sudo certbot certonly --nginx
-```
-
 ### Systemd
 ```
-sudo systemctl enable --now nginx.service bird-site.service bird-leaderboards.timer
+sudo systemctl enable --now caddy.service bird-site.service bird-leaderboards.timer
 ```
 
 # Backup
