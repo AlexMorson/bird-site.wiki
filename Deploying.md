@@ -29,7 +29,7 @@ User=alexmorson0
 Group=www-data
 WorkingDirectory=/srv/bird.alexmorson.com/
 Environment=PATH=/srv/bird.alexmorson.com/venv/bin/
-ExecStart=/srv/bird.alexmorson.com/venv/bin/gunicorn --workers 3 --bind unix:bird.sock -m 007 bird.wsgi:app
+ExecStart=uv run gunicorn --workers 3 --bind unix:bird.sock -m 007 bird.wsgi:app
 Restart=always
 
 [Install]
@@ -62,7 +62,7 @@ Restart=on-failure
 RestartSec=10
 WorkingDirectory=/srv/bird.alexmorson.com/
 Environment=PRIVATE_KEY=<private key>
-ExecStart=/srv/bird.alexmorson.com/venv/bin/python -m bird.leaderboards update
+ExecStart=uv run -m bird.leaderboards update
 ```
 
 # Setup
@@ -85,12 +85,9 @@ lessc bird/static/style.less bird/static/style.css
 ./bird/optimise-backgrounds.sh
 ```
 
-### Python Virtual Environment
+### Database
 ```
-python3 -m venv venv
-source venv/bin/activate
-poetry install --no-root
-python -m bird.leaderboards init
+uv run -m bird.leaderboards init
 ```
 
 ### Systemd
